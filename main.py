@@ -8,7 +8,7 @@ LIMIT = 160
 def main() -> None:
     if LINE != LINE.strip():
         raise ValueError("entry must not carry leading or trailing space")
-    if "\n" in LINE:
+    if "\n" in LINE or "\r" in LINE:
         raise ValueError("entry must stay on a single line")
     if not 1 <= len(LINE) <= LIMIT:
         raise ValueError(f"entry length {len(LINE)} outside 1..{LIMIT}")
